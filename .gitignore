@@ -1,0 +1,156 @@
+# maggot-ranch-os .gitignore
+# started from the node template and then went completely off the rails
+# last cleaned up: never
+
+# ===== OS junk =====
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ===== Editor stuff =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+# keep sublime-project if someone wants it I guess
+# .sublime-project
+
+# ===== Node / JS =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.npm
+dist/
+build/
+.next/
+out/
+.nuxt/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+.eggs/
+.Python
+venv/
+.venv/
+env/
+.env_backup
+# the sensor daemon virtualenv that Tobias keeps committing by accident
+hardware/sensor_daemon/.venv/
+*.pyc
+
+# ===== Secrets / env =====
+.env
+.env.*
+!.env.example
+!.env.template
+secrets.json
+secrets.yaml
+secrets.toml
+config/local.py
+config/production.py
+# TODO: rotate the twilio key, Fatima said it expired anyway
+credentials/
+*.pem
+*.key
+*.cert
+*.p12
+service-account*.json
+
+# ===== THE SQLITE SITUATION =====
+# Reza I swear to god if you commit another one of these
+# three times now. THREE.
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+data/dumps/
+# these specific ones because apparently globbing isn't enough
+colony_data_export.sqlite3
+colony_data_export_FINAL.sqlite3
+colony_data_export_FINAL_v2.sqlite3
+
+# ===== Build artifacts / compiled =====
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.out
+target/
+bin/
+obj/
+*.class
+*.war
+*.jar
+# the go binaries for the climate controller daemon
+hardware/climate_ctrl/maggot-climate
+hardware/climate_ctrl/maggot-climate-arm64
+
+# ===== Logs =====
+logs/
+*.log
+*.log.*
+log/
+# не трогай эти логи они нужны для отладки — but yeah still don't commit them
+runtime_logs/
+sensor_output_*.txt
+
+# ===== Docker local overrides =====
+docker-compose.override.yml
+docker-compose.local.yml
+.docker/
+
+# ===== Coverage / test artifacts =====
+coverage/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+test-results/
+*.test-results.xml
+# jest
+jest_html_reporters.html
+
+# ===== Misc project-specific junk =====
+# harvest projections Tobias made in excel, not source of truth
+projections/*.xlsx
+projections/~$*
+# old flask prototype, graveyard
+legacy_api_flask/
+# scratch scripts — some are mine some are from that consultant in Q1
+scratch/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# 飼育記録のバックアップ — just local backups of the colony logs
+colony_records/backups/local/
+
+# ===== Uploads / user content =====
+uploads/
+media/local/
+static/uploads/
